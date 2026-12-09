@@ -1,20 +1,29 @@
+
 spring:
   application:
     name: blog-backend
 
   datasource:
-    url: jdbc:mysql://localhost:3306/blogdb
-    username: root
+    url: ${DB_URL:jdbc:mysql://localhost:3306/blogdb}
+    username: ${DB_USERNAME:root}
     password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
     hibernate:
       ddl-auto: update
-    show-sql: true
+    show-sql: false
     properties:
       hibernate:
         format_sql: true
 
 server:
-  port: 8080
+  port: ${PORT:8080}
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 86400000
+
+app:
+  cors:
+    allowed-origin: ${FRONTEND_URL:http://localhost:5173}
